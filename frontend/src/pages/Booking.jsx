@@ -6,10 +6,10 @@ const POLI_OPTIONS = ['Umum', 'Gigi', 'Anak', 'Kandungan', 'Mata'];
 
 const Booking = () => {
   const [form, setForm] = useState({
-    booking_date: '',
+    tanggal: '',
     poli: '',
-    doctor_name: '',
-    complaint: '',
+    dokter: '',
+    keluhan: '',
   });
   const [file, setFile] = useState(null);
   const [error, setError] = useState('');
@@ -71,8 +71,8 @@ const Booking = () => {
               <label className="block text-sm font-medium text-gray-700 mb-1">Tanggal</label>
               <input
                 type="date"
-                name="booking_date"
-                value={form.booking_date}
+                name="tanggal"
+                value={form.tanggal}
                 onChange={handleChange}
                 required
                 min={new Date().toISOString().split('T')[0]}
@@ -98,8 +98,8 @@ const Booking = () => {
               <label className="block text-sm font-medium text-gray-700 mb-1">Dokter</label>
               <input
                 type="text"
-                name="doctor_name"
-                value={form.doctor_name}
+                name="dokter"
+                value={form.dokter}
                 onChange={handleChange}
                 required
                 placeholder="Nama dokter yang dituju"
@@ -109,8 +109,8 @@ const Booking = () => {
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Keluhan</label>
               <textarea
-                name="complaint"
-                value={form.complaint}
+                name="keluhan"
+                value={form.keluhan}
                 onChange={handleChange}
                 required
                 rows={3}
