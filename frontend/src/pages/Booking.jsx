@@ -31,7 +31,7 @@ const Booking = () => {
 
       // Step 1: upload dokumen
       const formData = new FormData();
-      formData.append('document', file);
+      formData.append('file', file);
       const uploadRes = await axios.post('/api/upload', formData, {
         headers: {
           Authorization: `Bearer ${token}`,
