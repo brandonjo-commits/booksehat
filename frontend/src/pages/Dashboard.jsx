@@ -24,7 +24,7 @@ const Dashboard = () => {
         const res = await axios.get('/api/bookings', {
           headers: { Authorization: `Bearer ${token}` },
         });
-        setBookings(res.data);
+        setBookings(res.data.bookings);
       } catch (err) {
         setError('Gagal memuat booking. Coba refresh halaman.');
       } finally {
@@ -93,11 +93,11 @@ const Dashboard = () => {
                 {bookings.map((b) => (
                   <tr key={b.id} className="hover:bg-gray-50">
                     <td className="px-4 py-3 whitespace-nowrap">
-                      {new Date(b.booking_date).toLocaleDateString('id-ID')}
+                      {new Date(b.tanggal).toLocaleDateString('id-ID')}
                     </td>
                     <td className="px-4 py-3">{b.poli}</td>
-                    <td className="px-4 py-3">{b.doctor_name}</td>
-                    <td className="px-4 py-3 max-w-xs truncate">{b.complaint}</td>
+                    <td className="px-4 py-3">{b.dokter}</td>
+                    <td className="px-4 py-3 max-w-xs truncate">{b.keluhan}</td>
                     <td className="px-4 py-3">
                       <span className={`px-2 py-1 rounded-full text-xs font-medium ${statusColor(b.status)}`}>
                         {b.status || 'pending'}
