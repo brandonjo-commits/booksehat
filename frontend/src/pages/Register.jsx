@@ -4,7 +4,7 @@ import axios from 'axios';
 
 const Register = () => {
   const [form, setForm] = useState({
-    name: '',
+    nama: '',
     email: '',
     password: '',
     phone: '',
@@ -24,14 +24,14 @@ const Register = () => {
       await axios.post('/api/auth/register', form);
       navigate('/login');
     } catch (err) {
-      setError(err.response?.data?.message || 'Registrasi gagal. Coba lagi.');
+      setError(err.response?.data?.error || err.response?.data?.message || 'Registrasi gagal. Coba lagi.');
     } finally {
       setLoading(false);
     }
   };
 
   const fields = [
-    { name: 'name', label: 'Nama Lengkap', type: 'text', placeholder: 'John Doe' },
+    { name: 'nama', label: 'Nama Lengkap', type: 'text', placeholder: 'John Doe' },
     { name: 'email', label: 'Email', type: 'email', placeholder: 'nama@email.com' },
     { name: 'password', label: 'Password', type: 'password', placeholder: '••••••••' },
     { name: 'phone', label: 'No. HP', type: 'tel', placeholder: '08123456789' },

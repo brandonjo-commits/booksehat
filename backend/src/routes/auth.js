@@ -9,8 +9,17 @@ const router = express.Router();
 router.post('/register', async (req, res) => {
   const { nama, email, password, phone, nik } = req.body;
 
-  if (!nama || !email || !password || !phone || !nik) {
-    return res.status(400).json({ error: 'Semua field wajib diisi' });
+  // Debug: log which fields are missing
+  const missing = [];
+  if (!nama) missing.push('nama');
+  if (!email) missing.push('email');
+  if (!password) missing.push('password');
+  if (!phone) missing.push('phone');
+  if (!nik) missing.push('nik');
+
+  if (missing.length > 0) {
+    console.log('Missing fields:', missing, 'Received:', req.body);
+    return res.status(400).json({ error: 'Semua field wajib diisi', missing });
   }
 
   try {

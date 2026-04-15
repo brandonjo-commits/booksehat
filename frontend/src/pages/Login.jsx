@@ -18,7 +18,7 @@ const Login = () => {
       localStorage.setItem('token', res.data.token);
       navigate('/dashboard');
     } catch (err) {
-      setError(err.response?.data?.message || 'Login gagal. Periksa email dan password.');
+      setError(err.response?.data?.error || err.response?.data?.message || 'Login gagal. Periksa email dan password.');
     } finally {
       setLoading(false);
     }
